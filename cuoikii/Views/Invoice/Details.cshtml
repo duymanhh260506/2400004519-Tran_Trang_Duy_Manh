@@ -1,0 +1,48 @@
+@model TraSuaDamTra.Models.HoaDon
+@{
+    ViewBag.Title = "Hóa Đơn Thanh Toán";
+}
+<section class="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+  <div class="bg-white rounded-[2rem] border border-amber-200 shadow-xl overflow-hidden">
+    <div class="bg-gradient-to-r from-emeraldtea-800 to-teal-700 text-white p-6 flex justify-between items-center">
+      <div>
+        <div class="text-xs uppercase font-bold text-emerald-200">Hóa Đơn Thanh Toán</div>
+        <h1 class="text-2xl font-black">Thanh Toán Thành Công!</h1>
+      </div>
+      <div class="font-mono font-black text-lg">@Model.MaHD</div>
+    </div>
+    <div class="p-6 space-y-4">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-tea-50 p-4 rounded-2xl text-xs">
+        <div><strong>Khách hàng:</strong> @Model.NguoiNhan</div>
+        <div><strong>Thời gian:</strong> @Model.NgayLap.ToString("HH:mm dd/MM/yyyy")</div>
+        <div><strong>Nhận hàng:</strong> @Model.HinhThucNhan</div>
+        <div><strong>Thanh toán:</strong> @Model.PhuongThucTT</div>
+      </div>
+
+      <table class="w-full text-left border-collapse text-sm border rounded-xl overflow-hidden">
+        <thead class="bg-emeraldtea-50 text-xs uppercase">
+          <tr><th class="py-3 px-4">Sản phẩm</th><th class="py-3 px-3 text-center">SL</th><th class="py-3 px-4 text-right">Đơn giá</th><th class="py-3 px-4 text-right">Thành tiền</th></tr>
+        </thead>
+        <tbody class="divide-y">
+          @foreach (var ct in Model.ChiTietHoaDons)
+          {
+            <tr>
+              <td class="py-3 px-4"><div class="font-bold">@ct.TenSanPham</div><div class="text-xs text-tea-600">@ct.TuyChon</div></td>
+              <td class="py-3 px-3 text-center font-bold">@ct.SoLuong</td>
+              <td class="py-3 px-4 text-right">@ct.DonGia.ToString("N0") VNĐ</td>
+              <td class="py-3 px-4 text-right font-bold">@ct.ThanhTien.ToString("N0") VNĐ</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+      <div class="text-right text-xl font-black">
+        Tổng tiền thanh toán: <span class="text-rose-600">@Model.TongTien.ToString("N0") VNĐ</span>
+      </div>
+      <div class="flex gap-2 no-print">
+        <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl luminous-btn text-white font-bold text-sm">In hóa đơn</button>
+        <a href="@Url.Action("Index", "Product")" class="px-4 py-2 rounded-xl bg-tea-900 text-white font-bold text-sm">Tiếp tục mua hàng</a>
+      </div>
+    </div>
+  </div>
+</section>

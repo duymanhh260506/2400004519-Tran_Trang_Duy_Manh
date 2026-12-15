@@ -1,0 +1,86 @@
+@using TraSuaDamTra.Models
+@{
+    var cart = Session["Cart"] as List<CartItem> ?? new List<CartItem>();
+    var cartCount = cart.Sum(c => c.SoLuong);
+    var userName = Session["UserName"] as string;
+    var userAccount = Session["UserAccount"] as string;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@ViewBag.Title - TRÀ ĐẬM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            tea: { 50: '#fffaf5', 100: '#fdf0e1', 200: '#f9dcc0', 500: '#e07a32', 600: '#c85e22', 700: '#a3461d', 800: '#82381e', 900: '#5a2617', 950: '#31120a' },
+            emeraldtea: { 50: '#eefaf4', 100: '#d5f2e3', 600: '#059669', 700: '#047857', 800: '#065f46' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+          body { font-family: 'Inter', system-ui, sans-serif; background: radial-gradient(circle at top left, #fff5e8 0%, #fffaf5 45%, #f3fbf7 100%); color: #31120a; }
+          .glass-card { background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(14px); }
+          .luminous-gradient { background: linear-gradient(135deg, #5a2617 0%, #a3461d 48%, #047857 100%); }
+          .luminous-btn { background: linear-gradient(135deg, #c85e22 0%, #e07a32 50%, #d97706 100%); }
+      @@media print { .no-print { display: none !important; } body { background: #fff !important; } }  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <header class="sticky top-0 z-40 glass-card border-b border-amber-200/70 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="@Url.Action("Index", "Home")" class="flex items-center gap-2.5 group">
+        <div class="w-10 h-10 rounded-xl luminous-gradient text-white flex items-center justify-center shadow-md">
+          <i data-lucide="cup-soda" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="font-black text-lg bg-gradient-to-r from-tea-900 via-tea-700 to-emeraldtea-700 bg-clip-text text-transparent leading-none">TRÀ ĐẬM</div>
+          <div class="text-[11px] text-tea-600 font-semibold mt-0.5 hidden sm:block">ASP.NET MVC • Entity Framework</div>
+        </div>
+      </a>
+
+      <nav class="flex items-center gap-2">
+        <a href="@Url.Action("Index", "Product")" class="px-3 py-2 rounded-xl text-sm font-bold text-tea-800 hover:bg-tea-100 transition flex items-center gap-1.5">
+          <i data-lucide="coffee" class="w-4 h-4"></i><span>Thực Đơn</span>
+        </a>
+        <a href="@Url.Action("Index", "Cart")" class="px-3 py-2 rounded-xl text-sm font-bold text-tea-800 hover:bg-tea-100 transition flex items-center gap-1.5">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i><span>Giỏ Hàng</span>
+          <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-xs font-extrabold bg-gradient-to-r from-amber-500 to-orange-600 text-white">@cartCount</span>
+        </a>
+        <a href="@Url.Action("Details", "Invoice")" class="px-3 py-2 rounded-xl text-sm font-bold text-tea-800 hover:bg-tea-100 transition flex items-center gap-1.5">
+          <i data-lucide="receipt" class="w-4 h-4"></i><span class="hidden md:inline">Hóa Đơn</span>
+        </a>
+        @if (!string.IsNullOrEmpty(userAccount))
+        {
+          <span class="hidden lg:inline text-xs font-bold text-emeraldtea-800 px-2">@userName</span>
+          <a href="@Url.Action("Logout", "Account")" class="px-3 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-red-500 to-rose-600 hover:from-red-600 hover:to-rose-700 shadow-sm transition">Đăng Xuất</a>
+        }
+        else
+        {
+          <a href="@Url.Action("Login", "Account")" class="px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-emeraldtea-600 to-teal-600 shadow-sm transition">Đăng Nhập</a>
+        }
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full">
+    @RenderBody()
+  </main>
+
+  <footer class="border-t border-amber-200/70 bg-white/70 py-4 text-center text-xs text-tea-600 no-print">
+    © 2026 — Ứng dụng Web Bán Trà Sữa Đậm Trà • TRÀ ĐẬM (ASP.NET MVC &amp; SQL Server)
+  </footer>
+  <script>if (window.lucide) lucide.createIcons();</script>
+</body>
+</html>
